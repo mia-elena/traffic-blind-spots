@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets (Postgres password lives here)
+.env
+
+# Front end
+node_modules/
+web/dist/
+
+# Data files stay local; keep the empty folders
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# macOS
+.DS_Store
+
+# Local planning, original pilot outputs and private rehearsal material
+kanban.html
+notebooks/01_explore.ipynb
+SUBMISSION.md
+INTERVIEW.md
+.env.*
+!.env.example

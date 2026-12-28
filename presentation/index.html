@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Blind Spots | CUNY Tech Prep</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17191d;font:24px "Helvetica Neue",Arial,sans-serif;color:#121519}
+main{position:fixed;top:50%;left:50%;width:1280px;height:720px;transform-origin:center}
+section{display:none;position:relative;width:1280px;height:720px;padding:60px 68px 52px;background:#fff}
+section.current{display:block}
+h1,h2,h3,p{margin:0}
+h1{font-size:110px;line-height:.98;letter-spacing:-6px}
+h2{font-size:49px;line-height:1.08;letter-spacing:-1.9px;margin-bottom:38px}
+p{line-height:1.4;color:#373934;margin-bottom:24px}
+h3{font-size:27px;letter-spacing:-.7px;margin-bottom:12px}
+.cover{background:#141512;color:white;padding:100px 84px}
+.cover p{font-size:31px;color:#e4e3de;margin-top:42px}
+.cover footer{color:#e4e3de;font-size:22px;bottom:66px;left:84px}
+.accent{color:#ed7547}
+footer{position:absolute;left:68px;bottom:26px;font-size:14px;color:#545953}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:38px;align-items:center}
+.split>img{width:100%;border:1px solid #dce1e7}
+strong{color:#ae3f1d}
+table{width:100%;border-collapse:collapse;margin:30px 0}
+td,th{text-align:right;padding:13px 12px;border-bottom:1px solid #d9dad5}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;font-size:21px;color:#454943}
+.highlight{font-size:68px;color:#bd451c;letter-spacing:-3px;line-height:1.1;margin-bottom:12px;font-weight:bold}
+.steps{display:grid;grid-template-columns:235px 1fr;align-items:center;gap:24px 44px;margin-top:54px}
+.steps b{display:flex;align-items:center;gap:17px;font-size:27px}
+.steps img{width:44px;height:44px}
+.steps p{margin:0}
+a{color:#ae3f1d}
+nav{position:fixed;right:18px;bottom:10px;display:flex;align-items:center;gap:14px;background:#101114;color:white;font-size:14px;border-radius:9px;padding:5px 10px}
+button{border:0;background:transparent;color:inherit;padding:6px;cursor:pointer;font-size:17px}
+button:disabled{opacity:.4}
+@page{size:1280px 720px;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{position:static;transform:none!important;height:auto}
+ section{display:block;break-after:page}
+ section:last-child{break-after:auto}
+ nav{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="cover current">
+<h1>Traffic<br>Blind <span class="accent">Spots</span></h1>
+<p>How missing location data changes the picture<br>of reported crashes in New York City, 2023–2025</p>
+<footer>Mia Yabar &nbsp; / &nbsp; CUNY Tech Prep</footer>
+</section>
+<section>
+<h2>Where should safety analysts look first?</h2>
+<div class="split">
+<img src="../docs/images/map.png" alt="Map showing total reported crashes in each borough">
+<div><div class="highlight">118,128</div><p>of 273,485 reported crashes involved an injury or death.</p>
+<p>Brooklyn had the most reports overall, with 86,499. Of those, 38,097 involved an injury or death.</p>
+<a href="../app/dist/index.html" target="_blank" rel="noopener">Explore the map</a></div>
+</div>
+<footer>NYC Open Data, Motor Vehicle Collisions and 2020 Neighborhood Tabulation Areas, 2023–2025 crashes</footer>
+</section>
+<section>
+<h2>How many reports share a location?</h2>
+<div class="split">
+<img src="../docs/images/streets.png" alt="Reported crashes near Eastern Parkway and Buffalo Avenue in Brooklyn">
+<div><div class="highlight">110,009</div><p>coordinate groups represent 254,646 mapped reports across the five boroughs.</p>
+<p>At Eastern Parkway and Buffalo Avenue, zoom in to separate nearby reports. Each car shows a count of crashes at approximate locations.</p></div>
+</div>
+<footer>NYC Open Data, Motor Vehicle Collisions, Street Centerline and Building Footprints. Crash reports from 2023–2025.</footer>
+</section>
+<section>
+<h2>How the pipeline checks each crash report</h2>
+<div class="steps">
+<b><img src="logos/python.svg" alt="">Python</b><p>The NYC Open Data API returned 11 pages of records. The pipeline checked page lengths and unique IDs against the source count.</p>
+<b><img src="logos/pandas.svg" alt="">pandas</b><p>pandas checked injury and death counts. GeoPandas matched coordinates to NYC boundaries and kept the original borough for comparison.</p>
+<b><img src="logos/sqlite.svg" alt="">SQLite</b><p>SQL counted each crash once. A separate pandas calculation checked every yearly area total, including reports with missing locations.</p>
+<b><img src="logos/react.svg" alt="React"><img src="logos/typescript.svg" alt="TypeScript">Web app</b><p>React and TypeScript drive the Leaflet map. Vite bundles coordinate counts and five street examples for offline use.</p>
+</div>
+<footer>Traffic Blind Spots extraction manifest and validation checks, December 28, 2026</footer>
+</section>
+<section>
+<h2>Nearly one in four reports lacked a borough</h2>
+<p>Coordinates placed 50,661 of those 64,023 reports in a borough. That brought 22,990 crashes involving injury or death into the borough comparison.</p>
+<div style="height:270px;margin:40px 0 18px;overflow:hidden"><img src="../docs/images/audit.png" style="width:1440px" alt="Notebook output with annual geographic completeness counts"></div>
+<p>Another 13,362 reports still lacked a borough. They remain in the citywide totals.</p>
+<footer>Traffic Blind Spots cleaning notebook, location audit for 2023–2025</footer>
+</section>
+<section>
+<h2>Location choices change the borough ranking</h2>
+<p>Share of reported crashes involving injury or death, using each method’s borough total as the denominator</p>
+<table>
+<tr><th>Borough</th><th>Original field only</th><th>After mapping</th><th>Crashes after mapping</th></tr>
+<tr><td>Bronx</td><td>43.44%</td><td><strong>44.36%</strong></td><td>40,489</td></tr>
+<tr><td>Brooklyn</td><td><strong>43.66%</strong></td><td>44.04%</td><td>86,499</td></tr>
+<tr><td>Queens</td><td>42.58%</td><td>43.62%</td><td>73,531</td></tr>
+<tr><td>Manhattan</td><td>40.81%</td><td>40.84%</td><td>45,297</td></tr>
+<tr><td>Staten Island</td><td>37.42%</td><td>38.41%</td><td>14,307</td></tr>
+</table>
+<p>The Bronx led Brooklyn by only 0.31 percentage points after mapping. Brooklyn had the most crashes involving injury or death under both methods.</p>
+<footer>Traffic Blind Spots borough sensitivity analysis, 2023–2025. The calculation uses unrounded shares.</footer>
+</section>
+<section>
+<h2>Citywide reports peaked between 5 and 6 p.m.</h2>
+<img src="../docs/images/time.png" alt="Dashboard showing hourly and monthly injury or fatal crashes for NYC" style="width:970px;display:block;margin:0 auto 28px">
+<p>Sunset Park (West) and Canarsie led residential areas with 1,381 and 1,365 injury or fatal crashes. Check local peak hours and traffic volumes before estimating risk per trip.</p>
+<footer>NYC Open Data, Motor Vehicle Collisions, 2023–2025. Hours use New York local time.</footer>
+</section>
+</main>
+<nav aria-label="Slide navigation"><button id="back" aria-label="Previous slide">←</button><span id="position"></span><button id="next" aria-label="Next slide">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll("section")], main=document.querySelector("main");
+let ix=0;
+function show(n){
+ ix=Math.min(slides.length-1,Math.max(n,0));
+ slides.forEach((s,i)=>s.classList.toggle("current",i===ix));
+ document.querySelector("#position").textContent=(ix+1)+" / "+slides.length;
+ document.querySelector("#back").disabled=ix===0;
+ document.querySelector("#next").disabled=ix===slides.length-1;
+}
+document.querySelector("#next").onclick=()=>show(ix+1);
+document.querySelector("#back").onclick=()=>show(ix-1);
+onkeydown=e=>{
+ if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(ix+1)}
+ if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(ix-1)}
+};
+onresize=()=>main.style.transform="translate(-50%,-50%) scale("+Math.min(innerWidth/1280,innerHeight/720)+")";
+onresize();show(0);
+</script>
+</body></html>

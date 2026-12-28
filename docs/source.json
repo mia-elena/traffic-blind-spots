@@ -1,0 +1,27 @@
+{
+  "url": "https://data.cityofnewyork.us/resource/h9gi-nx95.json",
+  "boundaries": "https://data.cityofnewyork.us/resource/9nt8-h7nd.geojson?%24limit=1000",
+  "boundary_hash": "6d8f5ee8654ad1ffd6ea3975d50287102b2e98375c641bcd9dc23705a82edfc8",
+  "query": {
+    "select": "collision_id,crash_date,crash_time,latitude,longitude,borough,number_of_persons_injured,number_of_persons_killed",
+    "where": "crash_date >= '2023-01-01T00:00:00' AND crash_date < '2026-01-01T00:00:00'",
+    "order": "collision_id ASC",
+    "limit": 25000
+  },
+  "started": "2026-12-28T16:58:40.825618+00:00",
+  "completed": "2026-12-28T17:02:00.358444+00:00",
+  "rows": 273485,
+  "sha256": {
+    "0000000.json": "02b79278b6f65a898e2f7e1ee48f871853e011a3fd9a8f9fdbe2986965ce3fe2",
+    "0025000.json": "0afb5321e24cad51d433484990ef224603d9fb06c073dc8e950c5ec5b2eca70d",
+    "0050000.json": "f3d217a9450648215b865247a729d410c48ae480ba2e3d08299364355cfc10e6",
+    "0075000.json": "6b566f1e178c3b3dc3d89f863d920f5e4258861926ee559bcc35a9c82ac14343",
+    "0100000.json": "b6f5f42a163d2fbdd160b65633fcd028e3c30787657121e126403cf53961369a",
+    "0125000.json": "3b0aaa9810a35b92eb032da642f8ed3d7ac9ef40772f19047a1eba600d373116",
+    "0150000.json": "3f16d7cfe1a25dbd3657f3f5d62c9dace10198460622cd5ce922ec722d8551ed",
+    "0175000.json": "69b3a77d6ea242bfd5b6bb667babd584139cc7ea128a315ed41ac378e468886d",
+    "0200000.json": "522cc87135b0438990293d55d4fc35072c79217c4772a398e0a97007adac5890",
+    "0225000.json": "474cb043c848b72cf5f81123579a28a1f35c57f6f15d0bfd70eb0a618ec69cc5",
+    "0250000.json": "a67e0194e1434b58fcee71c48c0179c98309306a7dfd5749811578332753c71b"
+  }
+}

@@ -1,0 +1,6 @@
+# Original environment options for a future PostgreSQL or API version.
+sqlalchemy
+psycopg[binary]
+python-dotenv
+fastapi
+uvicorn
